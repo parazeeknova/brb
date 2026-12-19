@@ -1,4 +1,4 @@
-export const SITE_URL = "https://jobs.amemorymachine.cc";
+export const SITE_URL = "https://brb.amemorymachine.cc";
 export const SHARE_IMAGE = "https://img.przknv.cc/t/brb_github_banner.png";
 
 export function pageSeo(title: string, description: string, path = "/") {

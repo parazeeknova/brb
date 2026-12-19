@@ -1,12 +1,13 @@
 {
   "name": "brb-web",
-  "version": "0.1.21",
+  "version": "0.1.22",
   "private": true,
   "type": "module",
   "sideEffects": false,
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
+    "build:worker": "BRB_WORKER=1 vite build",
     "start": "node .output/server/index.mjs",
     "lint": "oxlint",
     "format:check": "oxfmt --check .",

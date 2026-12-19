@@ -81,7 +81,10 @@ export default {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       const normalized = await normalizeCatastrophicSsrResponse(response);
-      if (normalized.status >= 400 || /^\/(app|profile)(\/|$)/.test(path)) {
+      if (
+        normalized.status >= 400 ||
+        /^\/(app|profile|login)(\/|$)/.test(path)
+      ) {
         const headers = new Headers(normalized.headers);
         headers.set("X-Robots-Tag", "noindex, follow");
         return new Response(normalized.body, {
