@@ -186,11 +186,11 @@ export function LandingNav({
                 <GitHubIcon size={16} />
               </a>
               <Link
-                aria-label="Open profile"
+                aria-label="Sign in"
                 className="ld-iconbtn-dark w-full"
                 onClick={() => setOpen(false)}
-                title="Profile"
-                to="/profile"
+                title="Sign in"
+                to="/login"
               >
                 <ProfileIcon size={16} />
               </Link>

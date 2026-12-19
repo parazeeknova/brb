@@ -1,0 +1,206 @@
+.brb-workspace {
+  --bubble-bot: var(--ld-tray);
+  --bubble-user: #243f2b;
+  --well: var(--ld-tray);
+  background-color: var(--ld-canvas);
+  background-image:
+    radial-gradient(
+      ellipse at top,
+      color-mix(in srgb, var(--ld-paper) 92%, transparent),
+      transparent 85%
+    ),
+    radial-gradient(var(--ld-dot) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    9px 9px;
+}
+.brb-workspace :is(h1, h2, h3) {
+  font-weight: 650;
+}
+.brb-workspace :is(button, a) {
+  cursor: pointer;
+}
+.brb-workspace .glass {
+  background: var(--ld-paper);
+  border: 1px solid var(--ld-line);
+  box-shadow:
+    0 2px 3px #10261306,
+    0 10px 24px -20px #10261340;
+  backdrop-filter: none;
+}
+.brb-workspace .engraved {
+  background: var(--ld-tray);
+  box-shadow: none;
+  color: var(--ld-ink);
+}
+.brb-workspace .btn-honey {
+  background: var(--ld-forest);
+  color: #f8fff4;
+  box-shadow: var(--ld-shadow-btn);
+}
+.brb-workspace .bubble-bot,
+.brb-workspace .bubble-user {
+  box-shadow: none;
+  background: var(--ld-tray);
+  color: var(--ld-ink);
+}
+.brb-workspace .bubble-user {
+  background: var(--bubble-user);
+  color: #f4ffed;
+}
+.brb-assistant .ld-card {
+  min-height: 0;
+}
+.brb-assistant .ld-card button {
+  color: var(--ld-ink);
+}
+.brb-login {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: clamp(12px, 1.6vw, 28px);
+  background: var(--ld-paper);
+}
+.login-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 24px 44px;
+}
+.login-form {
+  margin-block: auto;
+  padding-block: 48px 24px;
+  width: min(100%, 380px);
+}
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-block: 24px;
+  font-size: 13px;
+  color: var(--ld-muted);
+}
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  height: 1px;
+  background: var(--ld-line);
+  flex: 1;
+}
+.login-option,
+.login-input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--ld-line);
+  padding-inline: 16px;
+  border-radius: 14px;
+  background: var(--ld-canvas);
+}
+.login-option {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  background: var(--ld-paper);
+  transition: background 0.2s;
+}
+.login-option:hover,
+.login-form form .login-option {
+  background: var(--ld-tray);
+}
+.login-form form .login-option:hover {
+  background: var(--ld-forest);
+  color: white;
+}
+.login-input:focus-visible {
+  outline: 2px solid var(--ld-live);
+  outline-offset: 3px;
+}
+.login-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border-radius: var(--ld-r-tray);
+  padding: 46px 0;
+  background:
+    radial-gradient(
+      circle at 74% 22%,
+      #fff6b8 0 6%,
+      #ffebb05c 6.2%,
+      transparent 29%
+    ),
+    linear-gradient(165deg, #71aca3, #c7e5c6 48%, #ffdb94 76%, #59754f);
+}
+.login-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#fff9 1px, transparent 1.4px) 0 0 / 9px 9px;
+  mask-image: linear-gradient(120deg, #000, transparent 62%);
+}
+.login-scene > svg {
+  height: 34%;
+  opacity: 0.96;
+}
+.login-phone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(80%, clamp(258px, 32svh, 310px));
+  aspect-ratio: 0.5;
+  padding: 18px 14px 26px;
+  border: 6px solid #101811;
+  border-radius: 44px;
+  background: var(--ld-paper);
+  box-shadow:
+    0 0 0 2px #9fa99c,
+    0 0 0 4px #333e34,
+    0 38px 70px -16px #0d281ac9;
+}
+.login-phone::before,
+.login-phone::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  background: #101811;
+  top: 11px;
+  width: 29%;
+  height: 20px;
+  border-radius: 99px;
+}
+.login-phone::after {
+  top: auto;
+  bottom: 9px;
+  width: 38%;
+  height: 4px;
+  background: var(--ld-ink);
+}
+.login-phone p {
+  padding: 10px 13px;
+  border-radius: 18px;
+  max-width: 88%;
+}
+.login-phone .bubble-user {
+  justify-self: end;
+  border-bottom-right-radius: 4px;
+}
+.login-phone .bubble-bot {
+  border-bottom-left-radius: 4px;
+}
+@media (max-width: 850px) {
+  .brb-login {
+    grid-template-columns: 1fr;
+  }
+  .login-panel {
+    padding-inline: 12px;
+  }
+  .login-scene {
+    display: none;
+  }
+}

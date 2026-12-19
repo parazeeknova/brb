@@ -111,6 +111,9 @@ export function LandingFooter() {
           >
             Open BRB assistant
           </Link>
+          <Link className="ld-link" to="/login">
+            Sign in
+          </Link>
           <a
             className="ld-link text-[clamp(18px,2vw,26px)] font-semibold tracking-tight text-[var(--ld-muted)] hover:text-[var(--ld-ink)]"
             href="https://github.com/parazeeknova/brb"

@@ -15,7 +15,7 @@ import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
   return (
-    <div className="bg-background flex min-h-screen items-center justify-center px-4">
+    <div className="brb-landing brb-workspace flex min-h-screen items-center justify-center px-4">
       <div className="max-w-md text-center">
         <h1 className="text-foreground text-7xl font-bold">404</h1>
         <h2 className="text-foreground mt-4 text-xl font-semibold">
@@ -42,7 +42,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
 
   return (
-    <div className="bg-background flex min-h-screen items-center justify-center px-4">
+    <div className="brb-landing brb-workspace flex min-h-screen items-center justify-center px-4">
       <div className="max-w-md text-center">
         <h1 className="text-foreground text-xl font-semibold tracking-tight">
           This page didn't load

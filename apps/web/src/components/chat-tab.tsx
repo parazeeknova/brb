@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
-import { ArrowIcon, LeafIcon, SendIcon } from "./pixel-icons";
+import { BrandIcon } from "./brand-icon";
+import { ArrowIcon, SendIcon } from "./pixel-icons";
 
 interface Msg {
   id: number;
@@ -80,17 +81,15 @@ export function ChatTab({ onOpenJobs }: { onOpenJobs: () => void }) {
   };
 
   return (
-    <div className="tab-in mx-auto flex h-full w-full max-w-3xl flex-col">
-      <div className="no-scrollbar flex-1 space-y-4 overflow-y-auto px-1 pt-2 pb-6">
+    <div className="ld-tray tab-in mx-auto flex h-full w-full max-w-3xl flex-col">
+      <div className="ld-card no-scrollbar mb-3 flex-1 space-y-4 overflow-y-auto">
         {msgs.map((m) => (
           <div
             key={m.id}
             className={`rise flex ${m.from === "me" ? "justify-end" : "justify-start"}`}
           >
             <div className="flex max-w-[85%] items-end gap-2.5 sm:max-w-[75%]">
-              {m.from === "bot" && (
-                <LeafIcon size={18} className="text-moss mb-3 shrink-0" />
-              )}
+              {m.from === "bot" && <BrandIcon className="mb-1 size-8" />}
               <div
                 className={`rounded-[1.25rem] px-4 py-3 text-[15px] leading-relaxed ${
                   m.from === "me"
@@ -120,7 +119,7 @@ export function ChatTab({ onOpenJobs }: { onOpenJobs: () => void }) {
             className="flex items-end gap-2.5"
             aria-label="Assistant is typing"
           >
-            <LeafIcon size={18} className="text-moss mb-3" />
+            <BrandIcon className="mb-1 size-8" />
             <div className="bubble-bot flex gap-1.5 rounded-[1.25rem] rounded-bl-md px-4 py-4">
               {[0, 1, 2].map((i) => (
                 <span
@@ -135,7 +134,7 @@ export function ChatTab({ onOpenJobs }: { onOpenJobs: () => void }) {
         <div ref={endRef} />
       </div>
 
-      <div className="space-y-3 pb-4 sm:pb-6">
+      <div className="space-y-3">
         <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1">
           {CHIPS.map((c) => (
             <button
@@ -158,7 +157,7 @@ export function ChatTab({ onOpenJobs }: { onOpenJobs: () => void }) {
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Ask about roles, fit, or companies"
-            className="engraved placeholder:text-muted-foreground focus-visible:ring-ring h-12 flex-1 rounded-2xl bg-transparent px-4 text-[15px] outline-none focus-visible:ring-2"
+            className="engraved placeholder:text-muted-foreground focus-visible:ring-ring h-12 min-w-0 flex-1 rounded-2xl bg-transparent px-4 text-[15px] outline-none focus-visible:ring-2"
           />
           <button
             type="submit"

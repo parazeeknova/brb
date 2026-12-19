@@ -38,12 +38,16 @@ function Index() {
   }, [dusk]);
 
   return (
-    <div className="relative h-dvh overflow-hidden">
+    <div className="brb-landing brb-workspace brb-assistant relative h-dvh overflow-hidden">
       <div className="relative flex h-full flex-col px-4 sm:px-8">
-        <header className="mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 py-4 sm:py-6">
-          <Link to="/" className="flex items-center gap-2">
+        <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 py-4 sm:py-6">
+          <Link
+            to="/"
+            aria-label="BRB home"
+            className="flex items-center gap-2"
+          >
             <BrandIcon />
-            <span className="font-pixel hidden text-lg sm:inline">BRB</span>
+            <span className="hidden text-xl font-semibold sm:inline">BRB</span>
           </Link>
 
           <nav
@@ -52,7 +56,7 @@ function Index() {
           >
             <span
               aria-hidden
-              className="engraved absolute inset-y-1.5 left-1.5 w-[calc(50%-0.375rem)] rounded-full transition-transform duration-300 ease-[cubic-bezier(.3,.8,.3,1)]"
+              className="absolute inset-y-1.5 left-1.5 w-[calc(50%-0.375rem)] rounded-full bg-[#192f20] transition-transform duration-300 ease-[cubic-bezier(.3,.8,.3,1)]"
               style={{
                 transform: tab === "jobs" ? "translateX(100%)" : "none",
               }}
@@ -62,9 +66,9 @@ function Index() {
                 key={t}
                 onClick={() => setTab(t)}
                 aria-current={tab === t}
-                className={`font-pixel relative z-10 w-20 rounded-full py-2 text-sm capitalize transition-colors sm:w-28 ${
+                className={`font-pixel relative z-10 w-14 rounded-full py-2 text-sm capitalize transition-colors sm:w-28 ${
                   tab === t
-                    ? "text-foreground"
+                    ? "text-white"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -84,6 +88,7 @@ function Index() {
               <MoonIcon size={16} />
             </button>
             <Link
+              aria-label="View sample profile"
               to="/profile"
               className="glass hover:text-foreground flex items-center gap-2 rounded-full py-1 pr-1 pl-1 transition-colors sm:pr-3"
             >
@@ -95,7 +100,7 @@ function Index() {
           </div>
         </header>
 
-        <main className="min-h-0 flex-1">
+        <main className="min-h-0 flex-1 pb-4">
           {tab === "chat" ? (
             <ChatTab onOpenJobs={() => setTab("jobs")} />
           ) : (

@@ -217,8 +217,8 @@ function Card({
   className?: string;
 }) {
   return (
-    <section className={`glass rounded-[1.8rem] p-5 sm:p-7 ${className}`}>
-      <h2 className="text-lg sm:text-xl">{title}</h2>
+    <section className={`ld-card border border-[var(--ld-line)] ${className}`}>
+      <h2 className="ld-h3">{title}</h2>
       <div className="mt-5">{children}</div>
     </section>
   );
@@ -236,11 +236,11 @@ function Profile() {
   }, [dusk]);
 
   return (
-    <div className="min-h-dvh px-4 pb-16 sm:px-8">
+    <div className="brb-landing brb-workspace min-h-dvh px-4 pb-16 sm:px-8">
       <header className="mx-auto flex max-w-6xl items-center justify-between py-5 sm:py-6">
         <Link to="/" className="flex items-center gap-2">
           <BrandIcon />
-          <span className="font-pixel text-lg">BRB</span>
+          <span className="text-xl font-semibold">BRB</span>
         </Link>
         <div className="flex items-center gap-2">
           <button
@@ -252,7 +252,7 @@ function Profile() {
           </button>
           <Link
             to="/app"
-            className="btn-honey group flex h-10 items-center gap-2 rounded-full px-5 text-sm font-bold"
+            className="ld-btn group flex h-10 items-center gap-2 rounded-full px-5 text-sm font-bold"
           >
             Back to assistant
             <ArrowIcon
@@ -265,13 +265,16 @@ function Profile() {
 
       <main className="mx-auto max-w-6xl space-y-5">
         {/* Identity + plan */}
-        <div className="grid gap-5 lg:grid-cols-[1.3fr_1fr]">
-          <section className="glass flex flex-col gap-6 rounded-[1.8rem] p-6 sm:flex-row sm:items-center sm:p-8">
+        <div className="grid gap-5 xl:grid-cols-[1.3fr_1fr]">
+          <section className="glass flex flex-col gap-6 rounded-[1.8rem] p-6 sm:p-8 md:flex-row md:items-center">
             <span className="engraved font-pixel text-bark grid size-24 shrink-0 place-items-center rounded-[1.4rem] text-3xl">
               {USER.initials}
             </span>
             <div className="min-w-0 flex-1">
-              <h1 className="text-2xl sm:text-3xl">{USER.name}</h1>
+              <p className="font-pixel text-moss mb-2 text-xs tracking-widest uppercase">
+                Sample profile
+              </p>
+              <h1 className="ld-h2">{USER.name}</h1>
               <p className="text-muted-foreground mt-1">{USER.headline}</p>
               <div className="text-muted-foreground mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
                 <span className="flex items-center gap-1.5">
@@ -295,8 +298,8 @@ function Profile() {
             </button>
           </section>
 
-          <div className="pixel-frame is-pop">
-            <div className="pixel-inner flex h-full flex-col p-6">
+          <div className="ld-tray">
+            <div className="ld-card flex h-full flex-col p-6">
               <div className="flex items-center justify-between">
                 <h2 className="text-xl">{SEARCH_PLAN.name} plan</h2>
                 <span className="gem gem-fit font-pixel px-3 py-1 text-[11px]">
@@ -382,7 +385,7 @@ function Profile() {
         </Card>
 
         {/* Preferences */}
-        <div className="grid gap-5 lg:grid-cols-[1.3fr_1fr]">
+        <div className="grid gap-5 xl:grid-cols-[1.3fr_1fr]">
           <Card title="What you're looking for">
             <div className="space-y-4">
               {PREFS.map((p) => (
@@ -521,9 +524,9 @@ function Profile() {
               <button className="engraved h-10 rounded-[0.9rem] px-4 font-bold">
                 Export my data
               </button>
-              <button className="engraved text-destructive h-10 rounded-[0.9rem] px-4 font-bold">
-                Sign out
-              </button>
+              <Link className="ld-btn" to="/login">
+                Sign in
+              </Link>
             </div>
           </div>
         </Card>

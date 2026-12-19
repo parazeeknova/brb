@@ -6,6 +6,7 @@
 @import "@fontsource/nunito/700.css";
 @import "@fontsource/nunito/800.css";
 @import "./landing.css";
+@import "./workspace.css";
 
 @custom-variant dark (&:is(.dark *));
 
