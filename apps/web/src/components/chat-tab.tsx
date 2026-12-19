@@ -158,7 +158,7 @@ export function ChatTab({ onOpenJobs }: { onOpenJobs: () => void }) {
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Ask about roles, fit, or companies"
-            className="engraved placeholder:text-muted-foreground focus-visible:ring-ring h-12 flex-1 rounded-2xl bg-transparent px-4 text-[15px] outline-none focus-visible:ring-2"
+            className="engraved placeholder:text-muted-foreground focus-visible:ring-ring h-12 min-w-0 flex-1 rounded-2xl bg-transparent px-4 text-[15px] outline-none focus-visible:ring-2"
           />
           <button
             type="submit"

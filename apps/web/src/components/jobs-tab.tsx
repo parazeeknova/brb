@@ -121,13 +121,13 @@ export function JobsTab() {
   return (
     <div className="tab-in mx-auto w-full max-w-6xl pb-12">
       <label className="glass flex items-center gap-3 rounded-[1.4rem] p-2">
-        <span className="engraved focus-within:ring-ring flex h-12 flex-1 items-center gap-3 rounded-2xl px-4 focus-within:ring-2">
+        <span className="engraved focus-within:ring-ring flex h-12 min-w-0 flex-1 items-center gap-3 rounded-2xl px-4 focus-within:ring-2">
           <SearchIcon size={16} className="text-muted-foreground" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search roles, companies, places"
-            className="placeholder:text-muted-foreground h-full flex-1 bg-transparent text-[15px] outline-none"
+            className="placeholder:text-muted-foreground h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none"
           />
         </span>
       </label>
@@ -154,7 +154,7 @@ export function JobsTab() {
       </p>
 
       {list.length ? (
-        <div className="mt-3 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-3 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {list.map((j, i) => (
             <JobCard key={j.id} job={j} i={i} />
           ))}

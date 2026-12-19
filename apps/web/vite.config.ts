@@ -8,7 +8,11 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     tanstackStart({ server: { entry: "server" } }),
-    nitro({ preset: "node-server" }),
+    nitro({
+      cloudflare: { deployConfig: true, nodeCompat: true },
+      preset:
+        process.env["BRB_WORKER"] === "1" ? "cloudflare-module" : "node-server",
+    }),
     viteReact(),
   ],
   resolve: { tsconfigPaths: true },

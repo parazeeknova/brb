@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jobs.amemorymachine.cc/sitemap.xml
+Sitemap: https://brb.amemorymachine.cc/sitemap.xml

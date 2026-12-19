@@ -140,46 +140,27 @@ def wait_for_migration(
     raise TimeoutError("Prisma migration container did not complete within 15 minutes")
 
 
-def verify_web(url: str, sha: str) -> None:
-    for _ in range(36):
-        response = subprocess.run(
-            ["curl", "--proto", "=https", "-fsS", "--max-time", "15", f"{url}/?release={sha}"],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        if response.returncode == 0 and f'content="{sha}"' in response.stdout:
-            print(f"Verified public web revision {sha}.")
-            return
-        time.sleep(10)
-    raise RuntimeError("The public landing page did not serve the expected revision")
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--web", action="store_true")
     parser.add_argument("--ingest", action="store_true")
     parser.add_argument("--migrations", action="store_true")
     args = parser.parse_args()
     client = Dokploy()
     project_id = os.environ["DOKPLOY_PROJECT_ID"]
-    app_id = os.environ["DOKPLOY_WEB_APP_ID"]
     ingest_id = os.environ["DOKPLOY_INGEST_APP_ID"]
-    web = client.request("application.one", applicationId=app_id)
     ingest = client.request("application.one", applicationId=ingest_id)
-    assert_project(web, project_id)
     assert_project(ingest, project_id)
     prisma_id = os.environ["DOKPLOY_PRISMA_APP_ID"]
     prisma = client.request("application.one", applicationId=prisma_id)
     assert_project(prisma, project_id)
     if args.check:
-        print("Dokploy credentials and all three BRB deployment targets verified.")
+        print("Dokploy credentials and both BRB deployment targets verified.")
         return
     sha = os.environ["GITHUB_SHA"]
     owner = os.environ["GITHUB_REPOSITORY_OWNER"].lower()
     title = f"GitHub main {sha[:12]}"
-    if args.web or args.ingest or args.migrations:
+    if args.ingest or args.migrations:
         # No dependent rollout can bypass schema readiness, including retries
         # of an apps-only deployment after a failed migration.
         image = f"ghcr.io/{owner}/brb-prisma-sync:sha-{sha}"
@@ -197,21 +178,6 @@ def main() -> None:
             client, "deployment.all", {"applicationId": prisma_id}, previous_deployments
         )
         wait_for_migration(client, prisma["appName"], image, previous_containers)
-    if args.web:
-        previous = {
-            d["deploymentId"] for d in client.request("deployment.all", applicationId=app_id)
-        }
-        client.request(
-            "application.update",
-            {
-                "applicationId": app_id,
-                "dockerImage": f"ghcr.io/{owner}/brb-web:sha-{sha}",
-            },
-        )
-        client.request("application.deploy", {"applicationId": app_id, "title": title})
-        wait_for_deployment(client, "deployment.all", {"applicationId": app_id}, previous)
-        wait_for_healthy_image(client, web["appName"], f"ghcr.io/{owner}/brb-web:sha-{sha}")
-        verify_web(os.environ["BRB_WEB_URL"], sha)
     if args.ingest:
         previous = {
             d["deploymentId"] for d in client.request("deployment.all", applicationId=ingest_id)

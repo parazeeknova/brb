@@ -48,15 +48,15 @@ export const Route = createFileRoute("/sources/$source")({
 function SourceGuide() {
   const source = getSource(Route.useParams().source);
   return (
-    <div className="min-h-dvh px-4 pb-12 sm:px-8">
+    <div className="brb-landing brb-workspace min-h-dvh px-4 pb-12 sm:px-8">
       <header className="mx-auto flex max-w-5xl items-center justify-between gap-4 py-6">
         <Link to="/" className="flex items-center gap-2">
           <BrandIcon />
-          <span className="font-pixel text-lg">BRB</span>
+          <span className="text-xl font-semibold">BRB</span>
         </Link>
         <Link
           to="/app"
-          className="btn-honey flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-bold"
+          className="ld-btn flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-bold"
         >
           Explore BRB <ArrowIcon size={12} />
         </Link>
@@ -78,7 +78,7 @@ function SourceGuide() {
               className="max-h-9 object-contain"
             />
           </span>
-          <p className="font-pixel text-moss text-sm">
+          <p className="font-pixel text-moss text-xs tracking-widest">
             A FIELD GUIDE TO YOUR NEXT ROLE
           </p>
         </div>
@@ -88,7 +88,7 @@ function SourceGuide() {
         <p className="text-muted-foreground mt-6 text-lg leading-relaxed">
           {source.intro}
         </p>
-        <div className="mt-10 space-y-8">
+        <div className="ld-tray mt-10 space-y-2">
           {[
             { text: source.find, title: "Where to start" },
             { text: source.check, title: "What to check before applying" },
@@ -96,7 +96,7 @@ function SourceGuide() {
           ].map((section) => (
             <section
               key={section.title}
-              className="glass rounded-3xl p-6 sm:p-8"
+              className="ld-card border border-[var(--ld-line)]"
             >
               <h2 className="text-xl sm:text-2xl">{section.title}</h2>
               <p className="text-muted-foreground mt-4 leading-relaxed">
@@ -110,7 +110,7 @@ function SourceGuide() {
             href={source.url}
             target="_blank"
             rel="noreferrer"
-            className="btn-honey inline-flex min-h-12 items-center gap-2 rounded-2xl px-6 font-bold"
+            className="ld-btn inline-flex min-h-12 items-center gap-2 rounded-2xl px-6 font-bold"
           >
             Visit {source.name} <ArrowIcon size={14} />
           </a>

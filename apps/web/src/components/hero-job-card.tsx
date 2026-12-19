@@ -377,10 +377,16 @@ export function PixelJobCard({
 export function HeroJobCard(options: WipeOptions) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPaused(true);
+    }
+  }, []);
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container || JOBS.length < 2) {
+    if (paused || !container || JOBS.length < 2) {
       return;
     }
     let visible = true;
@@ -389,11 +395,7 @@ export function HeroJobCard(options: WipeOptions) {
     });
     observer.observe(container);
     const timer = window.setInterval(() => {
-      if (
-        !document.hidden &&
-        visible &&
-        !container.contains(document.activeElement)
-      ) {
+      if (!document.hidden && visible && !container.querySelector("a:focus")) {
         setIndex((current) => (current + 1) % JOBS.length);
       }
     }, HOLD_MS);
@@ -402,12 +404,58 @@ export function HeroJobCard(options: WipeOptions) {
       window.clearInterval(timer);
       observer.disconnect();
     };
-  }, []);
+  }, [paused]);
 
   const job = JOBS[index];
   return (
     <div ref={containerRef}>
       {job && <PixelJobCard {...options} job={job} />}
+      <div className="ld-preview-footer">
+        <div>
+          <p className="text-sm font-semibold">Sample matches</p>
+          <p className="text-xs leading-relaxed text-[var(--ld-muted)]">
+            Listings checked Oct 26, 2026 · Example profile
+          </p>
+        </div>
+        <div
+          role="group"
+          aria-label="Browse sample matches"
+          className="flex items-center"
+        >
+          {JOBS.map((item, i) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-label={`Show ${item.company} — ${item.title}`}
+              aria-pressed={index === i}
+              onClick={() => {
+                setPaused(true);
+                setIndex(i);
+              }}
+            >
+              <span />
+            </button>
+          ))}
+          <button
+            type="button"
+            className="ld-preview-toggle"
+            onClick={() => setPaused((value) => !value)}
+            aria-label={paused ? "Play sample matches" : "Pause sample matches"}
+          >
+            <svg
+              aria-hidden="true"
+              width="14"
+              height="14"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+            >
+              <path
+                d={paused ? "M4 2L14 8L4 14Z" : "M3 2h4v12H3zM9 2h4v12H9z"}
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

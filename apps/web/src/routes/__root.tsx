@@ -5,17 +5,20 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
 import type { ErrorComponentProps } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
+import { SiteShell } from "@/components/site-shell";
+
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
   return (
-    <div className="bg-background flex min-h-screen items-center justify-center px-4">
+    <div className="brb-landing brb-workspace flex min-h-screen items-center justify-center px-4">
       <div className="max-w-md text-center">
         <h1 className="text-foreground text-7xl font-bold">404</h1>
         <h2 className="text-foreground mt-4 text-xl font-semibold">
@@ -42,7 +45,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
 
   return (
-    <div className="bg-background flex min-h-screen items-center justify-center px-4">
+    <div className="brb-landing brb-workspace flex min-h-screen items-center justify-center px-4">
       <div className="max-w-md text-center">
         <h1 className="text-foreground text-xl font-semibold tracking-tight">
           This page didn't load
@@ -84,7 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           rel: "stylesheet",
         },
         { href: "/favicon.svg", rel: "icon", type: "image/svg+xml" },
-        { href: "/brb-logo.webp", rel: "apple-touch-icon" },
+        { href: "/favicon.svg", rel: "apple-touch-icon" },
       ],
       meta: [
         { charSet: "utf-8" },
@@ -117,12 +120,18 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
+  const path = useRouterState({
+    select: (state) =>
+      state.matches.at(-1)?.pathname ?? state.location.pathname,
+  });
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <SiteShell path={path}>
+        <Outlet />
+      </SiteShell>
     </QueryClientProvider>
   );
 }

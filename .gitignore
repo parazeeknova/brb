@@ -23,6 +23,7 @@ repomix-output.xml
 .DS_Store
 Thumbs.db
 docs/
+ref/
 
 # Devenv
 .devenv*
@@ -52,3 +53,4 @@ node_modules/
 lerna-debug.log
 .nx/
 dist/
+.wrangler/
