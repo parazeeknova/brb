@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           rel: "stylesheet",
         },
         { href: "/favicon.svg", rel: "icon", type: "image/svg+xml" },
-        { href: "/brb-logo.webp", rel: "apple-touch-icon" },
+        { href: "/favicon.svg", rel: "apple-touch-icon" },
       ],
       meta: [
         { charSet: "utf-8" },

@@ -23,6 +23,7 @@ repomix-output.xml
 .DS_Store
 Thumbs.db
 docs/
+ref/
 
 # Devenv
 .devenv*
