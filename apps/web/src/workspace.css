@@ -48,12 +48,6 @@
   background: var(--bubble-user);
   color: #f4ffed;
 }
-.brb-assistant .ld-card {
-  min-height: 0;
-}
-.brb-assistant .ld-card button {
-  color: var(--ld-ink);
-}
 .brb-login {
   min-height: 100dvh;
   display: grid;
@@ -203,4 +197,57 @@
   .login-scene {
     display: none;
   }
+}
+
+.profile-shell button {
+  cursor: pointer;
+}
+.profile-cover {
+  background:
+    radial-gradient(
+      circle at 80% 62%,
+      #ffdc91 0 28px,
+      #ffd89244 29px,
+      transparent 125px
+    ),
+    linear-gradient(155deg, #162f23 10%, #456b4a 58%, #b9b878);
+}
+.profile-cover svg {
+  opacity: 0.96;
+}
+.profile-avatar {
+  color: #fff6ce;
+  background: linear-gradient(145deg, #507c45, #1d3727);
+  border: 5px solid var(--background);
+  box-shadow: 0 5px 14px #19220e26;
+}
+.profile-editor {
+  margin: auto;
+  width: min(560px, 94vw);
+  max-height: 90dvh;
+  border-radius: 28px;
+  background: var(--background);
+  color: var(--foreground);
+  padding: 24px 24px 0;
+  overscroll-behavior: contain;
+}
+.profile-editor::backdrop {
+  background: #07160eb3;
+  backdrop-filter: blur(5px);
+}
+.profile-editor label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 0;
+}
+.profile-editor input {
+  min-width: 0;
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--glass-strong);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-weight: 400;
 }

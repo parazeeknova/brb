@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-import { BrandIcon } from "./brand-icon";
-import { ArrowIcon, SendIcon } from "./pixel-icons";
+import { ArrowIcon, LeafIcon, SendIcon } from "./pixel-icons";
 
 interface Msg {
   id: number;
@@ -81,15 +80,17 @@ export function ChatTab({ onOpenJobs }: { onOpenJobs: () => void }) {
   };
 
   return (
-    <div className="ld-tray tab-in mx-auto flex h-full w-full max-w-3xl flex-col">
-      <div className="ld-card no-scrollbar mb-3 flex-1 space-y-4 overflow-y-auto">
+    <div className="tab-in mx-auto flex h-full w-full max-w-3xl flex-col">
+      <div className="no-scrollbar flex-1 space-y-4 overflow-y-auto px-1 pt-2 pb-6">
         {msgs.map((m) => (
           <div
             key={m.id}
             className={`rise flex ${m.from === "me" ? "justify-end" : "justify-start"}`}
           >
             <div className="flex max-w-[85%] items-end gap-2.5 sm:max-w-[75%]">
-              {m.from === "bot" && <BrandIcon className="mb-1 size-8" />}
+              {m.from === "bot" && (
+                <LeafIcon size={18} className="text-moss mb-3 shrink-0" />
+              )}
               <div
                 className={`rounded-[1.25rem] px-4 py-3 text-[15px] leading-relaxed ${
                   m.from === "me"
@@ -119,7 +120,7 @@ export function ChatTab({ onOpenJobs }: { onOpenJobs: () => void }) {
             className="flex items-end gap-2.5"
             aria-label="Assistant is typing"
           >
-            <BrandIcon className="mb-1 size-8" />
+            <LeafIcon size={18} className="text-moss mb-3" />
             <div className="bubble-bot flex gap-1.5 rounded-[1.25rem] rounded-bl-md px-4 py-4">
               {[0, 1, 2].map((i) => (
                 <span
@@ -134,7 +135,7 @@ export function ChatTab({ onOpenJobs }: { onOpenJobs: () => void }) {
         <div ref={endRef} />
       </div>
 
-      <div className="space-y-3">
+      <div className="space-y-3 pb-4 sm:pb-6">
         <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1">
           {CHIPS.map((c) => (
             <button

@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import type { CSSProperties } from "react";
 import { useEffect, useState } from "react";
 
 import { BrandIcon } from "@/components/brand-icon";
@@ -17,7 +18,8 @@ import {
   SunIcon,
 } from "@/components/pixel-icons";
 
-import { NAV_LINKS } from "./landing-data";
+import { NAV_LINKS } from "./landing/landing-data";
+import type { Mode, AppTab, ProfilePage } from "./site-shell";
 
 const glyphs = {
   card: CardIcon,
@@ -34,17 +36,74 @@ function NavGlyph({ icon }: { icon: keyof typeof glyphs }) {
   return <Icon size={16} />;
 }
 
-export function LandingNav({
+const headings = {
+  assistant: "Assistant",
+  home: "AI job search",
+  profile: "Your profile",
+};
+const descriptions = {
+  assistant: "Ask about a role, then browse your matches.",
+  home: "BRB watches career sites around the clock and shows you which roles fit your experience.",
+  profile:
+    "Review the experience and preferences BRB uses to match you with jobs.",
+};
+const appTabs = [
+  ["chat", "Chat", SparkleIcon],
+  ["jobs", "Jobs", SearchIcon],
+] as const;
+const profilePages = [
+  ["Overview", "Overview", ProfileIcon],
+  ["Experience", "Experience", SparkleIcon],
+  ["Activity", "Activity", ClockIcon],
+  ["Settings", "Settings", CardIcon],
+] as const;
+
+export function SiteSidebar({
+  mode,
+  tab,
+  setTab,
+  page,
+  setPage,
   dusk,
   onToggleDusk,
 }: {
+  mode: Mode;
+  tab: AppTab;
+  setTab: (tab: AppTab) => void;
+  page: ProfilePage;
+  setPage: (page: ProfilePage) => void;
   dusk: boolean;
   onToggleDusk: () => void;
 }) {
-  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState<Mode | null>(null);
+  const open = menu === mode;
+  const closeMenu = () => setMenu(null);
+  const home = mode === "home";
+  const assistant = mode === "assistant";
+  const active = assistant ? tab : page;
+  const options = assistant ? appTabs : profilePages;
+  const action = assistant ? "View profile" : "Open assistant";
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenu(null);
+      }
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [open]);
   const [activeId, setActiveId] = useState<string>("overview");
+  const selectedIndex = home
+    ? NAV_LINKS.findIndex((item) => item.id === activeId)
+    : options.findIndex(([id]) => id === active);
 
   useEffect(() => {
+    if (!home) {
+      return;
+    }
     const sections = NAV_LINKS.map((l) =>
       document.querySelector<HTMLElement>(`#${l.id}`)
     ).filter((el): el is HTMLElement => el !== null);
@@ -74,38 +133,56 @@ export function LandingNav({
       observer.observe(s);
     }
     return () => observer.disconnect();
-  }, []);
+  }, [home]);
 
   return (
-    <header className="ld-nav-col">
+    <header
+      className={home ? "ld-nav-col" : "ld-nav-col brb-landing"}
+      data-mode={mode}
+    >
       <div
         className={`ld-nav-card ${open ? "bottom-3 max-h-[calc(100svh-24px)] overflow-y-auto" : ""}`}
       >
         <div aria-hidden="true" className="ld-nav-strip" />
 
         <div className="relative flex items-center gap-3 px-3 py-2.5 lg:gap-2.5 lg:px-2 lg:py-0">
-          <a
-            aria-label="BRB, back to top"
+          <Link
+            aria-label="BRB home"
             className="shrink-0 transition-transform hover:scale-105"
-            href="#opening"
-            onClick={() => setOpen(false)}
+            to="/"
+            hash="opening"
+            onClick={closeMenu}
           >
             <BrandIcon className="size-11 lg:size-14" />
-          </a>
+          </Link>
 
           <div className="mr-auto grid justify-items-start gap-1">
             <span className="text-xl leading-none font-semibold tracking-tight text-[#f8fbf4]">
               BRB
             </span>
-            <span className="ld-badge-dark">AI job search</span>
+            <span className="ld-badge-dark" key={mode}>
+              {headings[mode]}
+            </span>
           </div>
 
+          {assistant && (
+            <button
+              className="ld-nav-switch lg:hidden"
+              type="button"
+              onClick={() => {
+                setTab(tab === "chat" ? "jobs" : "chat");
+                closeMenu();
+              }}
+            >
+              {tab === "chat" ? "Jobs" : "Chat"} <ArrowIcon size={10} />
+            </button>
+          )}
           <button
             aria-controls="ld-nav-panel"
             aria-expanded={open}
             aria-label="Toggle navigation menu"
             className="ld-iconbtn-dark lg:hidden"
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => setMenu(open ? null : mode)}
             type="button"
           >
             <span className="sr-only">Menu</span>
@@ -135,30 +212,62 @@ export function LandingNav({
           id="ld-nav-panel"
         >
           <p className="border-t border-dashed border-[#2f4433] pt-4 text-sm leading-[1.4] text-[#a8bda6]">
-            BRB watches career sites around the clock and shows you which roles
-            fit your experience.
+            {descriptions[mode]}
           </p>
 
-          <nav aria-label="Sections">
-            <ul className="grid gap-0.5 lg:-mx-3">
-              {NAV_LINKS.map((item) => (
-                <li key={item.id}>
-                  <a
-                    aria-current={activeId === item.id ? "true" : undefined}
-                    className="ld-nav-link"
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`grid size-4 place-items-center transition-colors ${activeId === item.id ? "text-[#9be0a8]" : "text-[#839b82]"}`}
-                    >
-                      <NavGlyph icon={item.icon} />
-                    </span>
-                    <span>{item.label}</span>
-                  </a>
-                </li>
-              ))}
+          <nav
+            key={mode}
+            aria-label={headings[mode]}
+            className="ld-context-nav"
+          >
+            <ul
+              className="grid gap-0.5 lg:-mx-3"
+              style={{ "--row": selectedIndex } as CSSProperties}
+            >
+              {home
+                ? NAV_LINKS.map((item) => (
+                    <li key={item.id}>
+                      <a
+                        aria-current={activeId === item.id ? "true" : undefined}
+                        className="ld-nav-link"
+                        href={item.href}
+                        onClick={closeMenu}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`grid size-4 place-items-center transition-colors ${activeId === item.id ? "text-[#9be0a8]" : "text-[#839b82]"}`}
+                        >
+                          <NavGlyph icon={item.icon} />
+                        </span>
+                        <span>{item.label}</span>
+                      </a>
+                    </li>
+                  ))
+                : options.map(([id, label, Icon]) => (
+                    <li key={id}>
+                      <button
+                        type="button"
+                        className="ld-nav-link w-full"
+                        aria-current={active === id ? "true" : undefined}
+                        onClick={() => {
+                          if (id === "chat" || id === "jobs") {
+                            setTab(id);
+                          } else {
+                            setPage(id);
+                            window.scrollTo(0, 0);
+                          }
+                          closeMenu();
+                        }}
+                      >
+                        <Icon
+                          className={
+                            active === id ? "text-[#9be0a8]" : "text-[#839b82]"
+                          }
+                        />
+                        {label}
+                      </button>
+                    </li>
+                  ))}
             </ul>
           </nav>
 
@@ -188,7 +297,7 @@ export function LandingNav({
               <Link
                 aria-label="Sign in"
                 className="ld-iconbtn-dark w-full"
-                onClick={() => setOpen(false)}
+                onClick={closeMenu}
                 title="Sign in"
                 to="/login"
               >
@@ -198,10 +307,10 @@ export function LandingNav({
 
             <Link
               className="ld-btn-light w-full"
-              onClick={() => setOpen(false)}
-              to="/app"
+              onClick={closeMenu}
+              to={assistant ? "/profile" : "/app"}
             >
-              Open assistant
+              <span key={action}>{action}</span>
               <ArrowIcon size={12} />
             </Link>
           </div>

@@ -120,12 +120,6 @@ export function JobsTab() {
 
   return (
     <div className="tab-in mx-auto w-full max-w-6xl pb-12">
-      <div className="mb-5 grid gap-1">
-        <p className="font-pixel text-moss text-xs tracking-widest uppercase">
-          Sample shortlist
-        </p>
-        <h1 className="ld-h2">Your matches</h1>
-      </div>
       <label className="glass flex items-center gap-3 rounded-[1.4rem] p-2">
         <span className="engraved focus-within:ring-ring flex h-12 min-w-0 flex-1 items-center gap-3 rounded-2xl px-4 focus-within:ring-2">
           <SearchIcon size={16} className="text-muted-foreground" />
@@ -160,7 +154,7 @@ export function JobsTab() {
       </p>
 
       {list.length ? (
-        <div className="ld-tray mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-3 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {list.map((j, i) => (
             <JobCard key={j.id} job={j} i={i} />
           ))}

@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
 
 import { LandingCompare } from "@/components/landing/landing-compare";
 import {
@@ -7,11 +6,11 @@ import {
   LandingFooter,
 } from "@/components/landing/landing-faq-footer";
 import { LandingHero } from "@/components/landing/landing-hero";
-import { LandingNav } from "@/components/landing/landing-nav";
 import { LandingProcess } from "@/components/landing/landing-process";
 import { LandingProof } from "@/components/landing/landing-proof";
 import { LandingShowcase } from "@/components/landing/landing-showcase";
 import { useLandingMotion } from "@/components/landing/use-landing-motion";
+import { useNavigation } from "@/components/site-shell";
 import { pageSeo, SITE_URL, structuredData } from "@/lib/seo";
 
 const TITLE = "BRB — AI job search & career discovery";
@@ -76,27 +75,19 @@ export const Route = createFileRoute("/")({
 });
 
 function Landing() {
-  const [dusk, setDusk] = useState(false);
+  const { dusk } = useNavigation();
   useLandingMotion();
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", dusk);
-  }, [dusk]);
-
   return (
-    <div className="brb-landing min-h-dvh">
-      <div className="ld-frame">
-        <LandingNav dusk={dusk} onToggleDusk={() => setDusk((d) => !d)} />
-        <main className="ld-main" id="main">
-          <LandingHero dusk={dusk} />
-          <LandingCompare />
-          <LandingShowcase />
-          <LandingProcess />
-          <LandingProof />
-          <LandingFaqAndCta />
-        </main>
-        <LandingFooter />
-      </div>
-    </div>
+    <>
+      <main className="ld-main" id="main">
+        <LandingHero dusk={dusk} />
+        <LandingCompare />
+        <LandingShowcase />
+        <LandingProcess />
+        <LandingProof />
+        <LandingFaqAndCta />
+      </main>
+      <LandingFooter />{" "}
+    </>
   );
 }
